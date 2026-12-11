@@ -1,4 +1,9 @@
-<!doctype html>
+// The 3A company page ("/"). Dark tech look about 3A itself (Inkstreamly is one project among many).
+// Intro: a big laptop shows "3A" (particles); scrolling zooms into its screen until the screen is the page.
+// Hero: "3A" built from a field of particles that fly into place and scatter around the pointer / finger.
+// Inkstreamly card: a tablet where a pen writes, an eraser wipes part of it, then the pen writes again (loops).
+// Colours: graphite + white + one vermilion accent (no purple gradients / glows). Arabic + English ("lang").
+export const LANDING = /* html */ `<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -131,13 +136,13 @@ footer .in { display:flex; justify-content:space-between; align-items:center; ga
 </head>
 <body>
 <nav id="nav"><div class="in">
-  <a class="mark" href="https://inkstreamly-server.inkstreamly-server.workers.dev/"><i></i>3A</a>
+  <a class="mark" href="/"><i></i>3A</a>
   <div class="links">
     <a class="opt" href="#projects" data-t="projects"></a>
     <a class="opt" href="#how" data-t="how"></a>
-    <a class="opt" href="https://inkstreamly-server.inkstreamly-server.workers.dev/contact" data-t="contact"></a>
+    <a class="opt" href="/contact" data-t="contact"></a>
     <button class="lang" id="lang" type="button"></button>
-    <a class="btn sm" id="acct" href="https://inkstreamly-server.inkstreamly-server.workers.dev/account" data-t="account"></a>
+    <a class="btn sm" id="acct" href="/account" data-t="account"></a>
   </div>
 </div></nav>
 
@@ -165,7 +170,7 @@ footer .in { display:flex; justify-content:space-between; align-items:center; ga
         <ul class="feats" id="feats"></ul>
         <div class="mine" id="mine" hidden></div>
         <div class="row">
-          <a class="btn acc" href="https://inkstreamly-server.inkstreamly-server.workers.dev/inkstreamly" data-t="more"></a>
+          <a class="btn acc" href="/inkstreamly" data-t="more"></a>
           <span class="play" aria-label="Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5v17l9.5-8.5z" fill="#3ddc84"/><path d="M4 3.5l12.2 6.9-2.7 2.1z" fill="#4f9cff"/><path d="M4 20.5l12.2-6.9-2.7-2.1z" fill="#ff4d2e"/><path d="M16.2 10.4l3.3 1.9c.7.4.7 1 0 1.4l-3.3 1.9-2.7-2.6z" fill="#ffc83d"/></svg><span><small data-t="playSoon"></small>Google Play</span></span>
         </div>
       </div>
@@ -202,8 +207,8 @@ footer .in { display:flex; justify-content:space-between; align-items:center; ga
   </div>
 </div></section>
 
-<footer><div class="in"><a class="mark" href="https://inkstreamly-server.inkstreamly-server.workers.dev/"><i></i>3A</a>
-  <div class="fl"><a href="https://inkstreamly-server.inkstreamly-server.workers.dev/inkstreamly">Inkstreamly</a><a href="https://inkstreamly-server.inkstreamly-server.workers.dev/contact" data-t="contact"></a><a href="https://inkstreamly-server.inkstreamly-server.workers.dev/privacy" data-t="privacy"></a><a href="https://inkstreamly-server.inkstreamly-server.workers.dev/account" data-t="account"></a></div>
+<footer><div class="in"><a class="mark" href="/"><i></i>3A</a>
+  <div class="fl"><a href="/inkstreamly">Inkstreamly</a><a href="/contact" data-t="contact"></a><a href="/privacy" data-t="privacy"></a><a href="/account" data-t="account"></a></div>
   <span data-t="foot"></span></div></footer>
 
 <script>
@@ -254,11 +259,11 @@ function paintMine() {
   el.hidden = false;
   el.innerHTML = m
     ? esc(t.youAre) + ' <b dir="ltr">' + esc(m.email) + "</b> · " + (m.full ? '<span class="ok">' + esc(t.full) + "</span>" : esc(t.free))
-    : esc(t.notIn) + ' <a href="https://inkstreamly-server.inkstreamly-server.workers.dev/account?next=/%23projects#signin">' + esc(t.signIn) + "</a>";
+    : esc(t.notIn) + ' <a href="/account?next=/%23projects#signin">' + esc(t.signIn) + "</a>";
 }
 
 window.ME = undefined;
-const meReady = fetch("https://inkstreamly-server.inkstreamly-server.workers.dev/api/me", { credentials: "same-origin" }).then((r) => r.ok ? r.json() : null).catch(() => null).then((m) => {
+const meReady = fetch("/api/me", { credentials: "same-origin" }).then((r) => r.ok ? r.json() : null).catch(() => null).then((m) => {
   window.ME = m && m.email ? m : null;
   const b = document.querySelector("#acct");
   if (b && window.ME) { b.classList.add("in"); b.dataset.who = window.ME.email[0]; paintAcct(); }
@@ -421,4 +426,4 @@ const field = () => {
 }
 </script>
 </body>
-</html>
+</html>`;
