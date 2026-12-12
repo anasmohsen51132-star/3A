@@ -1,6 +1,6 @@
 # 3A website
 
-Source code of the 3A company website. Live site: https://inkstreamly-server.inkstreamly-server.workers.dev/
+Source code of the 3A company website. Live site: https://www.3a-apps.workers.dev/
 
 3A builds digital products. Its first project is **Inkstreamly**, a pen-first notes app for Android
 (write on pages, PDF and PowerPoint, present with a laser and disappearing ink, draw over any app).
